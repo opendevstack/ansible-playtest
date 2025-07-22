@@ -219,6 +219,7 @@ class PlaybookRunner:
         inventory_path=None,
         extra_vars=None,
         keep_mocks=False,
+        verbosity = 1  # Similar to '-v' flag in command line        
     ):
         """
         Run an Ansible playbook with a specific test scenario
@@ -229,6 +230,7 @@ class PlaybookRunner:
             inventory_path: Path to inventory file (optional)
             extra_vars: Dictionary of extra variables to pass (optional)
             keep_mocks: Whether to keep the mock files after execution (default: False)
+            verbosity: Level of verbosity in the execution of the playbook
 
         Returns:
             tuple: (success, result_dict)
@@ -316,9 +318,6 @@ class PlaybookRunner:
                 env["PYTHONPATH"] = f"{self.parent_dir}:{env['PYTHONPATH']}"
             else:
                 env["PYTHONPATH"] = self.parent_dir
-
-            # Prepare the Ansible Runner configuration
-            verbosity = 1  # Similar to '-v' flag in command line
 
             # Process and finalize extra_vars
             processed_extra_vars = extra_vars or {}
@@ -659,6 +658,7 @@ def main():
             inventory_path=args.inventory,
             extra_vars=extra_vars,
             keep_mocks=args.keep_mocks,
+            verbosity=args.verbosity,
         )
 
         # Exit with appropriate return code
